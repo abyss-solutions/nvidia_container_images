@@ -22,7 +22,6 @@ blocks:
           value: x86_64
       secrets:
         - name: fabric-web-v2-gcp
-        - name: infra-github-push-key
       prologue:
         commands:
           - checkout

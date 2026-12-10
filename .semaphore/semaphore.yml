@@ -23,7 +23,6 @@ blocks:
       secrets:
         - name: fabric-web-v2-gcp
         - name: sem-cli-access-token
-        - name: infra-github-push-key
       prologue:
         commands:
           - checkout
