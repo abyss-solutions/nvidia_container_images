@@ -27,12 +27,10 @@ blocks:
           - checkout
           - gcloud auth activate-service-account --key-file=/home/semaphore/gcp-sa-key.json
           - gcloud auth configure-docker us-docker.pkg.dev --quiet
-          - chmod 400 ~/.ssh/infra_github
       jobs:
         - name: Build - Tag with commit hash - Push to GAR
           commands:
             # Build the image
-            - eval "$(ssh-agent -s)" && ssh-add ~/.ssh/infra_github
             - |
                 ./build.sh \
                     --debug \
