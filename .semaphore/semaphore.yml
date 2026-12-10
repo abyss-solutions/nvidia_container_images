@@ -23,18 +23,15 @@ blocks:
       secrets:
         - name: fabric-web-v2-gcp
         - name: sem-cli-access-token
-        - name: infra-github-push-key
       prologue:
         commands:
           - checkout
           - gcloud auth activate-service-account --key-file=/home/semaphore/gcp-sa-key.json
           - gcloud auth configure-docker us-docker.pkg.dev --quiet
-          - chmod 400 ~/.ssh/infra_github
       jobs:
         - name: update latest tag and push docker image to GAR
           commands:
             # Build the image
-            - eval "$(ssh-agent -s)" && ssh-add ~/.ssh/infra_github
             - |
                 ./build.sh \
                     --debug \
